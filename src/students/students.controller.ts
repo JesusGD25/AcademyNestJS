@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
 import { get } from 'http';
 
 interface Student {
@@ -44,6 +44,19 @@ export class StudentsController {
         this.students = this.students.filter(student => student.id !== id);
         return { message: 'Student deleted successfully' };
     
+    }
+
+    @Put(':id')
+    updateStudent(@Param('id') id: string, @Body() body: Student) {
+        const studentIndex = this.students.findIndex(student => student.id === id);
+        const currentStudent = this.students.find(student => student.id === id);
+
+        if (studentIndex === -1) {
+            return { message: 'Student not found' };
+        }
+
+        this.students[studentIndex] = { ...currentStudent, ...body };
+        return { message: 'Student updated successfully' };
     }
 
 }
